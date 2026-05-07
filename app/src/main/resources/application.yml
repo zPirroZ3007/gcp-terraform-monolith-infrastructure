@@ -1,0 +1,25 @@
+spring:
+  cloud:
+    gcp:
+      sql:
+        instance-connection-name: ""
+        database-name: database
+        enable-iam-auth: true
+  datasource:
+    username: ""
+    password:
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: 6378
+      password: ${REDIS_AUTH}
+      ssl:
+        enabled: true
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  application:
+    name: "app"
